@@ -45,11 +45,11 @@ Stdlib only, so the job needs no pip install.
 Usage (CI — the changed-file list comes from the API, so no PR checkout is
 needed and none should exist: the workflow runs the BASE copy of this file):
   python3 scripts/require_correctness_status.py \\
-      --repo coreweave/skills --sha <head-sha> --pr-number <n>
+      --repo coreweave/agent-plugins --sha <head-sha> --pr-number <n>
 
 Usage (local / tests — supply the paths yourself):
   python3 scripts/require_correctness_status.py \\
-      --repo coreweave/skills --sha <head-sha> \\
+      --repo coreweave/agent-plugins --sha <head-sha> \\
       --changed-paths-file <file with one path per line>
 
 Exit codes: 0 satisfied (or not applicable), 1 gate failure, 2 usage error.

@@ -52,7 +52,7 @@ below are for Claude Code.
 1. Add the CoreWeave marketplace. You do this once per machine:
 
    ```text
-   /plugin marketplace add coreweave/skills
+   /plugin marketplace add coreweave/agent-plugins
    ```
 
 2. Install the plugins you want. The platform plugin provides a standalone
@@ -139,7 +139,7 @@ trademarks except as reasonably necessary to accurately identify unmodified
 Skills obtained from this repository.
 
 This repository is the only official distribution channel for the skills:
-install them with `/plugin marketplace add coreweave/skills`. CoreWeave does
+install them with `/plugin marketplace add coreweave/agent-plugins`. CoreWeave does
 not publish these skills through third-party marketplaces or skill
 directories.
 
