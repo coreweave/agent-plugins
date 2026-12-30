@@ -27,9 +27,9 @@
 # the instruction, which is the intended order):
 #   1. Find the login coreweave/skills-evals posts as. Dispatch its
 #      `correctness-gate` once, then:
-#        gh api repos/coreweave/skills/commits/<sha>/statuses \
+#        gh api repos/coreweave/agent-plugins/commits/<sha>/statuses \
 #          -q '.[] | select(.context=="skills-evals/correctness") | .creator.login'
-#   2. gh variable set CORRECTNESS_STATUS_CREATORS --repo coreweave/skills \
+#   2. gh variable set CORRECTNESS_STATUS_CREATORS --repo coreweave/agent-plugins \
 #        --body "<that-login>"
 #   3. Add `require-correctness` to the `Security CI` ruleset's required checks.
 #

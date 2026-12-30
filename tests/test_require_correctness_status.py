@@ -219,7 +219,7 @@ def test_a_malformed_payload_is_not_a_pass(payload):
 def test_cli_exits_zero_when_no_skill_changed(tmp_path, capsys):
     f = tmp_path / "paths.txt"
     f.write_text("README.md\ndocs/x.md\n")
-    code = rcs.main(["--repo", "coreweave/skills", "--sha", SHA,
+    code = rcs.main(["--repo", "coreweave/agent-plugins", "--sha", SHA,
                      "--changed-paths-file", str(f)])
     assert code == 0
     assert "not required" in capsys.readouterr().out
@@ -231,7 +231,7 @@ def test_cli_fails_without_a_token_when_a_skill_changed(tmp_path, monkeypatch, c
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     f = tmp_path / "paths.txt"
     f.write_text("skills/cw-create-cluster/body.md\n")
-    code = rcs.main(["--repo", "coreweave/skills", "--sha", SHA,
+    code = rcs.main(["--repo", "coreweave/agent-plugins", "--sha", SHA,
                      "--changed-paths-file", str(f)])
     assert code == 1
     assert "GITHUB_TOKEN is not set" in capsys.readouterr().out
@@ -244,7 +244,7 @@ def test_a_pr_too_large_to_enumerate_requires_a_run(tmp_path, monkeypatch, capsy
     monkeypatch.setattr(rcs, "fetch_changed_paths",
                         lambda repo, pr, token: (["README.md"], True))
     monkeypatch.setattr(rcs, "fetch_statuses", lambda repo, sha, token: [])
-    code = rcs.main(["--repo", "coreweave/skills", "--sha", SHA, "--pr-number", "7"])
+    code = rcs.main(["--repo", "coreweave/agent-plugins", "--sha", SHA, "--pr-number", "7"])
     out = capsys.readouterr().out
     assert code == 1, "a truncated file list must not exempt the PR"
     assert "more files than the API will list" in out
@@ -258,7 +258,7 @@ def test_a_listing_failure_fails_closed(error, monkeypatch, capsys):
         raise error("API said no")
 
     monkeypatch.setattr(rcs, "fetch_changed_paths", boom)
-    assert rcs.main(["--repo", "coreweave/skills", "--sha", SHA, "--pr-number", "7"]) == 1
+    assert rcs.main(["--repo", "coreweave/agent-plugins", "--sha", SHA, "--pr-number", "7"]) == 1
     assert "API said no" in capsys.readouterr().out
 
 
@@ -271,7 +271,7 @@ def test_the_two_path_sources_are_mutually_exclusive():
 
 
 def test_cli_rejects_an_unreadable_paths_file(tmp_path, capsys):
-    code = rcs.main(["--repo", "coreweave/skills", "--sha", SHA,
+    code = rcs.main(["--repo", "coreweave/agent-plugins", "--sha", SHA,
                      "--changed-paths-file", str(tmp_path / "nope.txt")])
     assert code == 2
 

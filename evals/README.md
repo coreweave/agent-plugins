@@ -247,7 +247,7 @@ signal. Investigate the failing queries against the merged change.
    stops if it cannot verify the environment.
 
 ```bash
-gh api repos/coreweave/skills/environments/evals-main/deployment-branch-policies \
+gh api repos/coreweave/agent-plugins/environments/evals-main/deployment-branch-policies \
   --jq '.branch_policies[] | [.type, .name]'
 ```
 
